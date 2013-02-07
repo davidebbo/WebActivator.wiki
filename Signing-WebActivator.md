@@ -1,8 +1,8 @@
-## Why sign WebActivator?
+## Why strong name WebActivator?
 
 I personally would prefer a world where strong naming is not used at all, as strong naming (and the GAC) has been shown through the years to not be the great thing it was meant to be.
 
-The request to sign WebActivator first came [two years ago](https://bitbucket.org/davidebbo/webactivator/issue/4/assemblies-are-not-signed), and while lots of [discussions](http://nuget.codeplex.com/discussions/247827) happened, I never did it, and took the approach that if someone was using strong naming, they deserved the pain.
+The request to strong name WebActivator first came [two years ago](https://bitbucket.org/davidebbo/webactivator/issue/4/assemblies-are-not-signed), and while lots of [discussions](http://nuget.codeplex.com/discussions/247827) happened, I never did it, and took the approach that if someone was using strong naming, they deserved the pain.
 
 But since the requests have kept coming and I can see that it is causing a lot of pain for people, I'm trying to find a way to make 'signers' happy without hurting the experience for 'unsigners'.
 
