@@ -4,12 +4,12 @@ I personally would prefer a world where strong naming is not used at all, as str
 
 The request to strong name WebActivator first came [two years ago](https://bitbucket.org/davidebbo/webactivator/issue/4/assemblies-are-not-signed), and while lots of [discussions](http://nuget.codeplex.com/discussions/247827) happened, I never did it, and took the approach that if someone was using strong naming, they deserved the pain.
 
-But since the requests have kept coming and I can see that it is causing a lot of pain for people, I'm trying to find a way to make 'signers' happy without hurting the experience for 'unsigners'.
+But since the requests have kept coming and I can see that it is causing a lot of pain for people, I'm trying to find a way to make 'strong names' happy without hurting the experience for 'simple namers'.
 
 ## The proposal
 
 * We create a new WebActivatorEx package (name can be debated)
-* That package contains a signed WebActivatorEx.dll, with WebActivatorEx namespace
+* That package contains a strong named WebActivatorEx.dll, with WebActivatorEx namespace
 * The private key is included in the public repo
 * We freeze the assembly version at 2.0
 
@@ -27,13 +27,13 @@ If you do find drawbacks I may have missed, please do let me know.
 
 Unfortunately, it just doesn't work. Consider the following scenario:
 
-- Package A uses **unsigned** WebActivator 1.x (as is the case for lots of packages today)
-- Package B uses **signed** WebActivator 2.0 (as most new packages would if we did this)
-- You write an app that uses A and B, and things blow up, because NuGet will unify to the newer 2.0 (signed) version, and A.dll won't be able to bind to it.
+- Package A uses **simple named** WebActivator 1.x (as is the case for lots of packages today)
+- Package B uses **strong named** WebActivator 2.0 (as most new packages would if we did this)
+- You write an app that uses A and B, and things blow up, because NuGet will unify to the newer 2.0 (strong named) version, and A.dll won't be able to bind to it.
 
 It won't be a super common situation at first, but give it a few months for new packages to start using WebActivator 2.0, and things will blow up all over the place.
 
-The root of the problem is that you can't have binding redirects that redirect from simple name to strongly named assembly. Binding redirect is only to move up version for a given signature.
+The root of the problem is that you can't have binding redirects that redirect from simple name to strongly named assembly. Binding redirect is only to move up version for a given strong name.
 
 
 ### How will users discover the new package?
@@ -44,15 +44,15 @@ One possibility here is to convince the NuGet team to transfer the download coun
 
 ### Don't including the private key break security?
 
-We don't care, because the reason to sign WebActivator is not relatyed to security, but is simply to make it usable from other strong named assemblies.
+We don't care, because the reason to strong name WebActivator is not relatyed to security, but is simply to make it usable from other strong named assemblies.
 
 And the advantage of making the key public is to allow anyone to build a custom version and still have it bind correctly.
 
-And clearly, this is not a regression from today's situation where it is unsigned.
+And clearly, this is not a regression from today's situation where it is not strong named.
 
 ### Doesn't freezing the version at 2.0 create hell when you GAC it?
 
-We don't care, because you're not suppose to GAC it. As in previous question, the reason to sign it is simply to make it usable from other strong named assemblies. But it is meant to be used in 'bin', and obtained via NuGet.
+We don't care, because you're not suppose to GAC it. As in previous question, the reason to strong name it is simply to make it usable from other strong named assemblies. But it is meant to be used in 'bin', and obtained via NuGet.
 
 And here as well, it is not a regression since WebActivator 1.x is not GACable at all.
 
