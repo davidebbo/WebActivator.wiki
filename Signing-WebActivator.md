@@ -19,8 +19,9 @@ But since the requests have kept coming and I can see that it is causing a lot o
 
 The only drawbacks that I can see are the transitional pains of changing package name.
 
-Beyond that, I don't know of nay drawbacks. Everything should work the same as it does today, but strong named packages will be able to use it.
+Beyond that, I don't know of any drawbacks. Everything should work the same as it does today, but strong named packages will be able to use it.
 
+If you do find drawbacks I may have missed, please do let me know.
 
 ### Why not just create a new major version without changing the package/assembly name?
 
