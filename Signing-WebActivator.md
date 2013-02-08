@@ -59,3 +59,7 @@ And here as well, it is not a regression since WebActivator 1.x is not GACable a
 ### I hate the name WebActivatorEx, can't we find a better name?
 
 Sure, I'm open to alternatives. Send them to [@davidebbo](https://twitter.com/davidebbo).
+
+Other names that have come up are SignedWebActivator or WebActivator.Signed. Note that technically, we're dealing with strong naming and not signing here, so that name is inacurate. I guess it could be StrongWebActivator or WebActivator.Strong.
+
+But one reason I don't like having signed/strong in the name is that while it seems to make sense now to differentiate, in a future where only this new one will be used, it will make for a pretty bad name IMO.
