@@ -10,8 +10,8 @@ But since the requests have kept coming and I can see that it is causing a lot o
 
 * We create a new WebActivatorEx package (name can be debated)
 * That package contains a strong named WebActivatorEx.dll, with WebActivatorEx namespace
-* The private key is included in the public repo
 * We freeze the assembly version at 2.0
+* The private key is included in the public repo (or not, still TBD!)
 
 ## Q&A
 
