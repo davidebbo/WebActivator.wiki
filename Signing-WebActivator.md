@@ -40,11 +40,11 @@ The root of the problem is that you can't have binding redirects that redirect f
 
 One big issue is that when this new package arrives, no one will find it, and everyone will keep using the existing WebActivator, which is what pops up in all the searches.
 
-One possibility here is to convince the NuGet team to transfer the download counts to the new one so it basically takes the place of the old one in the ranking. And we could unlist the old one so it doesn't show up and cause confusion (but it would still be usuable by existing projects).
+One possibility here is to convince the NuGet team to transfer the download counts to the new one so it basically takes the place of the old one in the ranking. And we could unlist the old one so it doesn't show up and cause confusion (but it would still be usable by existing projects).
 
 ### Don't including the private key break security?
 
-We don't care, because the reason to strong name WebActivator is not relatyed to security, but is simply to make it usable from other strong named assemblies.
+We don't care, because the reason to strong name WebActivator is not related to security, but is simply to make it usable from other strong named assemblies.
 
 And the advantage of making the key public is to allow anyone to build a custom version and still have it bind correctly.
 
@@ -60,6 +60,6 @@ And here as well, it is not a regression since WebActivator 1.x is not GACable a
 
 Sure, I'm open to alternatives. Send them to [@davidebbo](https://twitter.com/davidebbo).
 
-Other names that have come up are SignedWebActivator or WebActivator.Signed. Note that technically, we're dealing with strong naming and not signing here, so that name is inacurate. I guess it could be StrongWebActivator or WebActivator.Strong.
+Other names that have come up are SignedWebActivator or WebActivator.Signed. Note that technically, we're dealing with strong naming and not signing here, so that name is innacurate. I guess it could be StrongWebActivator or WebActivator.Strong.
 
 But one reason I don't like having signed/strong in the name is that while it seems to make sense now to differentiate, in a future where only this new one will be used, it will make for a pretty bad name IMO.
