@@ -15,6 +15,16 @@ But since the requests have kept coming and I can see that it is causing a lot o
 
 ## Q&A
 
+### What are the steps to upgrade to the new WebActivatorEx package
+
+If you have a package that uses WebActivator today, you are encouraged to upgrade to WebActivatorEx.
+
+The steps to do this are pretty straightforward:
+
+- Uninstall the WebActivator package
+- Install the WebActivatorEx package. Note that the display name is still just WebActivator
+- Fix namespace references from WebActivator to WebActivatorEx
+
 ### Are there any drawbacks to this proposal
 
 The only drawbacks that I can see are the transitional pains of changing package name.
