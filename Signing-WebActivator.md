@@ -24,6 +24,7 @@ The steps to do this are pretty straightforward:
 - Uninstall the WebActivator package
 - Install the WebActivatorEx package. Note that the display name is still just WebActivator
 - Fix namespace references from WebActivator to WebActivatorEx
+- Rerelease your package with a newer version
 
 ### Are there any drawbacks to this proposal
 
