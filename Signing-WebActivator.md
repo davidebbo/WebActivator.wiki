@@ -11,7 +11,7 @@ But since the requests have kept coming and I can see that it is causing a lot o
 * We create a new WebActivatorEx package (name can be debated)
 * That package contains a strong named WebActivatorEx.dll, with WebActivatorEx namespace
 * We freeze the assembly version at 2.0
-* The private key is included in the public repo (or not, still TBD!)
+* The private key will *not* be included in the public repo
 
 ## Q&A
 
@@ -42,13 +42,11 @@ One big issue is that when this new package arrives, no one will find it, and ev
 
 One possibility here is to convince the NuGet team to transfer the download counts to the new one so it basically takes the place of the old one in the ranking. And we could unlist the old one so it doesn't show up and cause confusion (but it would still be usable by existing projects).
 
-### Don't including the private key break security?
+### Why not include the private key in the sources so others can build it?
 
-We don't care, because the reason to strong name WebActivator is not related to security, but is simply to make it usable from other strong named assemblies.
+That was my original plan, but it seems that would have prevented certain folks from taking a dependency on it because of company policy. This would then go against the goal of signing it in the first place, so I chose to keep the private key secret.
 
-And the advantage of making the key public is to allow anyone to build a custom version and still have it bind correctly.
-
-And clearly, this is not a regression from today's situation where it is not strong named.
+By default, if you build it from sources, it will not be signed.
 
 ### Doesn't freezing the version at 2.0 create hell when you GAC it?
 
